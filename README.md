@@ -1,40 +1,46 @@
-# Power_Bi-Sales-Analytics
+# Sales Performance Dashboard | Power BI Portfolio Project
+
+## Project overview
 An end-to-end Power BI business intelligence project using a **synthetic retail sales dataset** covering January 2024–December 2025. The dashboard helps sales leaders monitor revenue, profit, order volume, product performance, regional trends, and sales channels.
-Sales Performance Dashboard | Power BI Portfolio Project
-Project overview
-An end-to-end Power BI business intelligence project using a synthetic retail sales dataset covering January 2024–December 2025. The dashboard helps sales leaders monitor revenue, profit, order volume, product performance, regional trends, and sales channels.
+
 > All data is fictional and generated for portfolio/demo use. It does not represent a real company or customers.
-Business questions
-What are total sales, profit, orders, and profit margin?
-How are sales and profit trending month over month and year over year?
-Which regions, cities, categories, and products contribute most?
-Which sales channels and customer segments perform best?
-How much discount is being given, and how does it relate to profitability?
-Files
-File	Purpose
-`sales_data.csv`	Main source dataset (1,200 rows)
-`DAX_Measures.dax`	Core DAX measures to create in Power BI
-`PowerQuery_M_Code.pq`	Optional Power Query M example for import/cleaning
-`SQL_Analysis.sql`	Optional SQL analysis queries
-`Dashboard_Design.md`	Page layout, visuals, interactions, and formatting
-`Data_Dictionary.md`	Column definitions and business logic
-`README.md`	Project documentation
-Build the report in Power BI Desktop
-Open Power BI Desktop.
-Select Get data → Text/CSV and import `sales_data.csv`.
-In Power Query, set `OrderDate` to Date, numeric fields to decimal/whole number as appropriate, and check for blank values.
-Rename the imported query to `Sales`.
-Select Close & Apply.
-Create a Date table using the DAX in `DAX_Measures.dax`; mark it as the date table using `Date[Date]`.
-Create a one-to-many relationship: `Date[Date]` (one) → `Sales[OrderDate]` (many).
-Add the measures from `DAX_Measures.dax`.
-Build the pages using `Dashboard_Design.md`.
-Save as `Sales_Performance_Dashboard.pbix`.
-Recommended report pages
-Executive Overview — KPI cards, monthly trend, regional sales, category contribution.
-Product & Category — product ranking, category sales/profit, discount analysis.
-Regional & Channel — city/region comparison, channel and customer segment performance.
-Suggested GitHub repository structure
+
+## Business questions
+1. What are total sales, profit, orders, and profit margin?
+2. How are sales and profit trending month over month and year over year?
+3. Which regions, cities, categories, and products contribute most?
+4. Which sales channels and customer segments perform best?
+5. How much discount is being given, and how does it relate to profitability?
+
+## Files
+| File | Purpose |
+|---|---|
+| `sales_data.csv` | Main source dataset (1,200 rows) |
+| `DAX_Measures.dax` | Core DAX measures to create in Power BI |
+| `PowerQuery_M_Code.pq` | Optional Power Query M example for import/cleaning |
+| `SQL_Analysis.sql` | Optional SQL analysis queries |
+| `Dashboard_Design.md` | Page layout, visuals, interactions, and formatting |
+| `Data_Dictionary.md` | Column definitions and business logic |
+| `README.md` | Project documentation |
+
+## Build the report in Power BI Desktop
+1. Open Power BI Desktop.
+2. Select **Get data → Text/CSV** and import `sales_data.csv`.
+3. In Power Query, set `OrderDate` to **Date**, numeric fields to decimal/whole number as appropriate, and check for blank values.
+4. Rename the imported query to `Sales`.
+5. Select **Close & Apply**.
+6. Create a Date table using the DAX in `DAX_Measures.dax`; mark it as the date table using `Date[Date]`.
+7. Create a one-to-many relationship: `Date[Date]` (one) → `Sales[OrderDate]` (many).
+8. Add the measures from `DAX_Measures.dax`.
+9. Build the pages using `Dashboard_Design.md`.
+10. Save as `Sales_Performance_Dashboard.pbix`.
+
+## Recommended report pages
+- **Executive Overview** — KPI cards, monthly trend, regional sales, category contribution.
+- **Product & Category** — product ranking, category sales/profit, discount analysis.
+- **Regional & Channel** — city/region comparison, channel and customer segment performance.
+
+## Suggested GitHub repository structure
 ```text
 power-bi-sales-performance/
 ├── sales_data.csv
@@ -46,9 +52,12 @@ power-bi-sales-performance/
 ├── README.md
 └── Sales_Performance_Dashboard.pbix   # add after building in Power BI Desktop
 ```
-Portfolio description
+
+## Portfolio description
 Built an interactive Power BI sales analytics solution using a 1,200-row synthetic retail dataset. Cleaned and modeled data, created DAX measures for sales, profit, margin, orders, and time intelligence, and designed executive, product, and regional dashboards to support data-driven decisions.
-Skills demonstrated
+
+## Skills demonstrated
 Power BI · Power Query · DAX · Data Modeling · KPI Design · Data Visualization · SQL · Business Analysis
-Important
+
+## Important
 This repository contains the complete data and implementation blueprint. The `.pbix` report itself must be created and saved in Power BI Desktop; a native PBIX file cannot be generated by this project package.

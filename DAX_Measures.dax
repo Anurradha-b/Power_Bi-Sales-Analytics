@@ -1,0 +1,46 @@
+-- 1) Date table: create as a NEW TABLE
+Date =
+ADDCOLUMNS (
+    CALENDAR ( MIN ( Sales[OrderDate] ), MAX ( Sales[OrderDate] ) ),
+    "Year", YEAR ( [Date] ),
+    "Month Number", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Quarter", "Q" & FORMAT ( [Date], "Q" )
+)
+
+-- Sort Date[Month] by Date[Month Number].
+-- Mark Date as the date table using Date[Date].
+
+-- 2) Measures: create each as a NEW MEASURE
+Total Sales = SUM ( Sales[SalesAmount] )
+
+Total Profit = SUM ( Sales[ProfitAmount] )
+
+Total Cost = SUM ( Sales[CostAmount] )
+
+Total Orders = DISTINCTCOUNT ( Sales[OrderID] )
+
+Units Sold = SUM ( Sales[Quantity] )
+
+Profit Margin % = DIVIDE ( [Total Profit], [Total Sales], 0 )
+
+Average Order Value = DIVIDE ( [Total Sales], [Total Orders], 0 )
+
+Average Discount % = AVERAGE ( Sales[DiscountPct] )
+
+Sales LY =
+CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Sales YoY % =
+DIVIDE ( [Total Sales] - [Sales LY], [Sales LY], 0 )
+
+Sales YTD =
+TOTALYTD ( [Total Sales], 'Date'[Date] )
+
+Profit YTD =
+TOTALYTD ( [Total Profit], 'Date'[Date] )
+
+-- Optional ranking measure for product bar chart
+Product Sales Rank =
+RANKX ( ALL ( Sales[Product] ), [Total Sales], , DESC, DENSE )
